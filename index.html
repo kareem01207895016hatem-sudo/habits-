@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png"><meta name="theme-color" content="#000000">
 <title>العادات الإيجابية</title>
 <meta name="claude:search" content="متتبع عادات يومية بالعربي. تعلّم على عاداتك كل يوم، وتشوف شبكة ثلاثة أشهر وسلاسل الالتزام وأنماطك حسب أيام الأسبوع. تصميم داكن هادي بالأزرق والأخضر.">
 <link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;500;700&display=swap" rel="stylesheet">
@@ -27,10 +28,13 @@ button{font:inherit;color:inherit;border:1px solid var(--line);background:var(--
 .filters{display:flex;gap:8px}.filters select{flex:1;padding:8px;font:inherit;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:10px}#p0 .h{padding:10px 12px}#p0 .x{margin:-2px 0 10px}#p0 .x:empty{display:none}
 .days .bad i{background:var(--red)}.days .bad{color:var(--red)}
 body.pic::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(rgba(0,0,0,.65),rgba(0,0,0,.65)),var(--img) center/cover}body.pic{background:transparent}body.pic .name{background:#000}
+.tabs{position:fixed;bottom:0;left:0;right:0;margin:0;padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px));background:#0a1114;border-top:1px solid var(--line);z-index:5}
+.tabs button{border-color:transparent;background:transparent}main{padding-bottom:150px}
+#fab{position:fixed;bottom:calc(82px + env(safe-area-inset-bottom,0px));left:16px;width:58px;height:58px;border-radius:50%;border:0;background:var(--blue);color:#000;font-size:2rem;z-index:6}
 </style></head><body><main>
 <h1>العادات الإيجابية</h1>
 <div class="bar"><i id="fill"></i></div><p id="msg"></p><p class="m" id="status">بنحمّل بياناتك…</p>
-<nav class="tabs"><button id="t0" class="on">عاداتي</button><button id="t1">أنماطي</button><button id="t2">أدواتي</button></nav>
+<nav class="tabs"><button id="t0" class="on">✅<br>عاداتي</button><button id="t1">📊<br>أنماطي</button><button id="t2">🧰<br>أدواتي</button></nav>
 <section id="p3" hidden></section><div id="edh"></div>
 <section id="p2" hidden><h2>مهام لمرة واحدة</h2><div class="box" id="tk"><input class="in" id="tn" placeholder="مهمة جديدة"><button class="pb" id="tadd">إضافة</button><div id="tl"></div></div>
 <h2>التقويم</h2><div class="box"><button class="pb" id="mp">السابق</button> <b id="mt"></b> <button class="pb" id="mn">التالي</button><div id="cal"></div><p class="m">كل ما اللون يغمق أخضر، يبقى أنجزت أكتر.</p></div>
@@ -90,7 +94,7 @@ function calLink(h){const d=today.replace(/-/g,''),t=h[7].replace(':','')+'00';r
 function extra(h,full){const id=h[0],day=data[sel]||{},x=el('div','x');
 if(full)x.append(el('p','m',`مربوطة بـ: ${h[2]} · بدل: ${h[3]}${h[6]?' · '+h[6]:''}`));
 if(full&&h[9])x.append(el('p','m','💬 '+h[9]));
-if(h[10]==='num'){const v=day['v:'+id]||0,g=h[11]||1,c=h[14]||'min',set=n=>put(id,'v:'+id,n,meets(n,g,c));x.append(el('b','',`${c==='max'?'بالكتير':c==='eq'?'بالظبط':'على الأقل'}: ${v} / ${g} ${h[12]||''} `),btn('pb','+1',()=>set(v+1),!ready),btn('pb','−1',()=>set(Math.max(0,v-1)),!ready))}
+if(h[10]==='num'&&full){const v=day['v:'+id]||0,g=h[11]||1,c=h[14]||'min',set=n=>put(id,'v:'+id,n,meets(n,g,c));x.append(el('b','',`${c==='max'?'بالكتير':c==='eq'?'بالظبط':'على الأقل'}: ${v} / ${g} ${h[12]||''} `),btn('pb','+1',()=>set(v+1),!ready),btn('pb','−1',()=>set(Math.max(0,v-1)),!ready));const i=el('input','in');i.type='number';i.min=0;i.inputMode='numeric';i.value=v||'';i.placeholder=id==='read'?'قرأت كام صفحة؟':'عملت كام '+(h[12]||'')+'؟';x.append(i,btn('pb','حفظ العدد',()=>set(Math.max(0,+i.value||0)),!ready))}
 if(h[10]==='time')x.append(btn('pb',`⏱️ ابدأ ${h[11]||10} دقيقة`,()=>{if(tick)return;timerFor=id;$('tm').value=h[11]||10;$('t2').click();$('go').click()},!ready));
 if(h[10]==='list'&&(full||id!=='teeth1')){const items=(h[13]||'').split(/[،,]/).map(a=>a.trim()).filter(Boolean),on=day['v:'+id]||[];items.forEach(it=>x.append(btn('pb',(on.includes(it)?'✅ ':'⬜ ')+it,()=>{const n=on.includes(it)?on.filter(a=>a!==it):[...on,it];put(id,'v:'+id,n,h[15]?items.filter(a=>n.includes(a)).length>=h[15]:items.every(a=>n.includes(a)))},!ready)))}
 if(!full)return x;
@@ -190,4 +194,18 @@ function local(){if(ready)return;ready=true;if(!data.meta){data.meta={start:toda
 render();
 (async()=>{const timer=setTimeout(local,10000);try{const db=window.claude&&await claude.use('db'),user=db&&await claude.use('user'),id=user&&await user.id();if(!id){clearTimeout(timer);return local()}
 const c=db.collection('data/users/'+id);c.onSnapshot(s=>{if(s.metadata&&s.metadata.fromCache)return;clearTimeout(timer);const fresh={};s.docs.forEach(d=>fresh[d.id]={...d.data()});col=c;data=fresh;ready=true;if(!data.meta){data.meta={start:today};save('meta')}cache();$('status').textContent='';render()},()=>{clearTimeout(timer);col=null;local()})}catch(e){clearTimeout(timer);local()}})();
-</script></body></html>
+</script><button id="fab" aria-label="إضافة عادة">+</button>
+<script>
+$('fab').onclick=()=>{$('t2').click();pick('');$('ed').scrollIntoView();$('en').focus()};
+(()=>{const box=el('div','box','<p class="m">احفظ نسخة كل فترة، وخليها عندك.</p>'),f=el('input',''),m=el('p','m');f.type='file';f.accept='.json,application/json';f.hidden=true;
+box.append(btn('pb','⬇️ حفظ نسخة',()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));a.download='habits-backup-'+today+'.json';a.click();m.textContent='النسخة في التنزيلات.'}),btn('pb','⬆️ استرجاع نسخة',()=>f.click()),f,m);
+f.onchange=async()=>{try{const d=JSON.parse(await f.files[0].text());if(!d.meta||!d.meta.start)throw 0;data={...data,...d};cache();listed='';render();m.textContent='رجعت النسخة.'}catch(e){m.textContent='الملف ده مش نسخة صحيحة.'}f.value=''};
+$('p2').append(el('h2','','النسخة الاحتياطية'),box)})();
+</script>
+<style>#sp{position:fixed;inset:0;z-index:20;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:24px}#sp i{width:110px;height:110px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--green));display:grid;place-items:center;font:700 60px sans-serif;color:#000;margin-bottom:40px}#sp b{font-size:1.6rem;color:var(--blue)}#sp u{width:80%;height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin-top:30px}#sp u:after{content:"";display:block;height:100%;background:var(--green);animation:sp 2.5s linear forwards}@keyframes sp{from{width:0}to{width:100%}}</style>
+<script>
+(()=>{const day=range(start(),today).length+1,week=range(add(today,-6),add(today,1)).reduce((t,k)=>t+H.filter(h=>has(k,h[0])).length,0);
+const o=el('div','',`<i>✓</i><div>النهارده يومك <b>${day}</b> في العادات الإيجابية</div><div>أنجزت <b>${week}</b> علامة في آخر ٧ أيام</div><u></u>`);o.id='sp';o.onclick=()=>o.remove();document.body.append(o);setTimeout(()=>o.remove(),2600)})();
+</script>
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})</script>
+</body></html>
