@@ -207,5 +207,25 @@ $('p2').append(el('h2','','النسخة الاحتياطية'),box)})();
 (()=>{const day=range(start(),today).length+1,week=range(add(today,-6),add(today,1)).reduce((t,k)=>t+H.filter(h=>has(k,h[0])).length,0);
 const o=el('div','',`<i>✓</i><div>النهارده يومك <b>${day}</b> في العادات الإيجابية</div><div>أنجزت <b>${week}</b> علامة في آخر ٧ أيام</div><u></u>`);o.id='sp';o.onclick=()=>o.remove();document.body.append(o);setTimeout(()=>o.remove(),2600)})();
 </script>
+<script>
+(()=>{const old=page2;page2=function(){old.apply(this,arguments);try{stats()}catch(e){console.error(e)}};
+function stats(){const D=H.filter(h=>!h[5]),first=start(),all=range(first,add(today,1));
+const rate=ds=>{let d=0,t=0;ds.filter(k=>k>=first&&k<=today).forEach(k=>D.filter(h=>active(h,k)).forEach(h=>{t++;if(has(k,h[0]))d++}));return t?Math.round(100*d/t):null};
+const box=(title,html)=>{const b=el('div','',`<h2>${title}</h2>${html}`);$('p1').append(b)};
+const col=h=>h[18]||PAL[H.indexOf(h)%PAL.length],show=v=>v===null?'—':v+'%';
+const now=date(today),y=now.getFullYear(),m=now.getMonth(),days=new Date(y,m+1,0).getDate(),pad=n=>String(n).padStart(2,'0'),mk=Array.from({length:days},(_,i)=>`${y}-${pad(m+1)}-${pad(i+1)}`);
+const ring=(v,t,c)=>`<div style="text-align:center"><div style="width:110px;height:110px;border-radius:50%;background:conic-gradient(${c} ${v||0}%,var(--line) 0);display:grid;place-items:center;margin:auto"><b style="width:82px;height:82px;border-radius:50%;background:#000;display:grid;place-items:center">${show(v)}</b></div>${t}</div>`;
+box('⭕ دايرة الإنجاز',`<div class="box" style="display:flex;justify-content:space-around">${ring(rate([today]),'النهارده','var(--blue)')}${ring(rate(mk),'الشهر ده','var(--green)')}</div>`);
+box('🗓️ تقويم الشهر',`<div class="box" style="display:grid;grid-template-columns:repeat(7,1fr);gap:5px">${mk.map((k,i)=>{const v=rate([k]);return `<div style="aspect-ratio:1;border-radius:8px;display:grid;place-items:center;font-size:.8rem;background:${v===null?'var(--line)':`color-mix(in srgb,var(--green) ${v}%,#1d2b30)`};${k===today?'border:2px solid var(--blue)':''}">${i+1}</div>`}).join('')}</div>`);
+const a=rate(range(add(today,-6),add(today,1))),b=rate(range(add(today,-13),add(today,-6)));
+box('⚖️ مقارنة الأسبوع',`<div class="box">آخر ٧ أيام: <b>${show(a)}</b><br>اللي قبلهم: <b>${show(b)}</b><br>${b===null?'المقارنة هتظهر لما يبقى عندك أكتر من أسبوع.':a>=b?`📈 أحسن بـ ${a-b} نقطة`:`📉 أقل بـ ${b-a} نقطة`}</div>`);
+box('🔥 أطول سلسلة',D.map(h=>{let run=0,best=0;all.filter(k=>active(h,k)).forEach(k=>{if(has(k,h[0])){run++;best=Math.max(best,run)}else if(k!==today)run=0});return `<div class="box" style="border-color:${col(h)}">${safe(h[1])}<br><span class="m">الأطول: ${best} · الحالية: ${run}</span></div>`}).join(''));
+const sum=(h,ds)=>ds.reduce((t,k)=>t+(+((data[k]||{})['v:'+h[0]])||0),0),N=H.filter(h=>h[10]==='num');
+box('🔢 أرقام القراءة والرياضة',N.length?N.map(h=>`<div class="box" style="border-color:${col(h)}">${safe(h[1])}<br>آخر ٧ أيام: <b>${sum(h,range(add(today,-6),add(today,1)))}</b> ${safe(h[12]||'')}<br>الشهر ده: <b>${sum(h,mk)}</b> ${safe(h[12]||'')}</div>`).join(''):'<div class="box">خلّي العادة «بقيمة رقمية» علشان مجموعها يظهر هنا.</div>');
+const map={fajr:'الصبح',am:'الصبح',teeth1:'طول اليوم',dhuhr:'النهار',asr:'النهار',pm:'بالليل',maghrib:'بالليل',isha:'بالليل',quran:'بالليل',read:'بالليل'},groups={};
+D.forEach(h=>{const g=h[17]||map[h[0]]||'طول اليوم';all.filter(k=>active(h,k)&&(k!==today||has(k,h[0]))).forEach(k=>{const x=groups[g]||(groups[g]={d:0,t:0});x.t++;if(has(k,h[0]))x.d++})});
+box('🕒 وقت اليوم',Object.entries(groups).map(([g,x])=>{const v=Math.round(100*x.d/x.t);return `<div class="box">${safe(g)} <b>${v}%</b><div class="bar"><i style="width:${v}%"></i></div></div>`}).join('')||'<div class="box">لسه مفيش بيانات.</div>')}
+render()})();
+</script>
 <script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})</script>
 </body></html>
