@@ -61,8 +61,8 @@ const $=i=>document.getElementById(i);
 const key=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const date=k=>new Date(k+'T12:00:00');
 const add=(k,n)=>{const d=date(k);d.setDate(d.getDate()+n);return key(d)};
-let data={"2026-12-25": {"asr": 1, "bad": 1, "dhuhr": 1, "isha": 1, "maghrib": 1}, "2026-12-26": {"am": 1, "asr": 1, "bad": 1, "dhuhr": 1, "isha": 1, "n:quran": "الحمد لله تمت", "n:sport": "تمت", "pm": 1, "v:quran": 4}, "2026-12-27": {"am": 1, "maghrib": 1}, "meta": {"start": "2026-12-26", "habits": "[[\"fajr\", \"صلاة الفجر\", \"أول ما تصحى\", \"النوم الزيادة\", 1], [\"am\", \"أذكار الصباح\", \"في مشوار الشغل\", \"الموبايل\", 0, 0, \"مهم\", \"\", \"عبادة\"], [\"teeth1\", \"أسنان الصبح\", \"قبل ما تنزل\", \"—\", 1], [\"dhuhr\", \"صلاة الظهر\", \"في وقتها\", \"—\", 1], [\"asr\", \"صلاة العصر\", \"في وقتها\", \"—\", 1], [\"pm\", \"أذكار المساء\", \"بعد العصر\", \"الموبايل\"], [\"maghrib\", \"صلاة المغرب\", \"في وقتها\", \"—\", 1], [\"quran\", \"قرآن 20 دقايق\", \"بعد المغرب\", \"الموبايل\", 0, 0, \"\", \"\", \"عبادة\", \"\", \"\", 20, \"دقيقة\", \"\", \"min\", 0, \"\", \"المساء\"], [\"isha\", \"صلاة العشاء\", \"في وقتها\", \"—\", 1], [\"sport\", \"رياضة ٣٠ دقيقة\", \"بعد الرجوع أو قبل القراءة\", \"الموبايل\", 0, 3], [\"teeth2\", \"أسنان بالليل\", \"قبل القراءة\", \"—\"], [\"bad\", \"يوم من غير «سيئة»\", \"الموبايل برّه الأوضة\", \"الموبايل في السرير\", 1], [\"read\", \"قراءة ١٥ دقيقة\", \"قبل النوم\", \"الموبايل\"]]"}},col=null,ready=false,today=key(new Date());
-try{data=JSON.parse(localStorage.getItem('habits')||'null')||data}catch(e){}
+let data={},col=null,ready=false,today=key(new Date());
+try{data=JSON.parse(localStorage.getItem('habits')||'{}')}catch(e){}
 const start=()=>(data.meta&&data.meta.start)||today;
 const end=()=>{const d=date(start());d.setMonth(d.getMonth()+3);return key(d)};
 const range=(a,b)=>{const r=[];for(let k=a;k<b;k=add(k,1))r.push(k);return r};
@@ -129,7 +129,7 @@ if(h[5])weeks().forEach((w,i)=>{const n=count(w,h[0]);r.append(btn('d w'+(n>=h[5
 else range(start(),end()).forEach(k=>{const d=date(k),b=btn('d'+(has(k,h[0])?' done':'')+(k===today?' today':''),d.getDate()+'/'+(d.getMonth()+1),()=>toggle(k,h[0]),!ready||k>today);r.append(b)});
 s.append(r)});p.append(s);if(x!==null)s.scrollLeft=x}
 const pct=(a,h)=>(a=a.filter(k=>active(H.find(x=>x[0]===h)||[],k))).length?Math.round(100*a.filter(k=>has(k,h)).length/a.length):0;
-function page2(){const p=$('p1'),past=range(start(),today),D=H.filter(h=>!h[5]);
+function page2(){const p=$('p1'),past=range(start(),add(today,1)),D=H.filter(h=>!h[5]);
 if(!D.length){p.innerHTML='<div class="box">ضيف عادة يومية علشان تظهر أنماطك.</div>';return}
 if(!past.length){p.innerHTML='<div class="box">أنماطك هتبدأ تظهر من بكرة. علّم على عادات النهارده وارجع.</div>';return}
 const rank=D.map(h=>({h,v:pct(past,h[0])})).sort((a,b)=>b.v-a.v);
