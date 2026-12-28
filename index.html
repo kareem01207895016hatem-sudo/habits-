@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="manifest" href="manifest.json"><link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png"><meta name="theme-color" content="#000000">
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png"><meta name="theme-color" content="#14161c">
 <title>العادات الإيجابية</title>
 <meta name="claude:search" content="متتبع عادات يومية بالعربي. تعلّم على عاداتك كل يوم، وتشوف شبكة ثلاثة أشهر وسلاسل الالتزام وأنماطك حسب أيام الأسبوع. تصميم داكن هادي بالأزرق والأخضر.">
 <link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;500;700&display=swap" rel="stylesheet">
@@ -31,6 +31,15 @@ body.pic::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-
 .tabs{position:fixed;bottom:0;left:0;right:0;margin:0;padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px));background:#0a1114;border-top:1px solid var(--line);z-index:5}
 .tabs button{border-color:transparent;background:transparent}main{padding-bottom:150px}
 #fab{position:fixed;bottom:calc(82px + env(safe-area-inset-bottom,0px));left:16px;width:58px;height:58px;border-radius:50%;border:0;background:var(--blue);color:#000;font-size:2rem;z-index:6}
+:root{--bg:#14161c;--card:#1d2028;--line:#2b2f3a;--mute:#9aa0ae}
+h1{font-size:1.6rem}h2{font-size:1rem}button,.box{border-radius:16px}.box{border-color:transparent;padding:16px}
+.h{border-radius:18px;margin-bottom:10px;box-shadow:0 3px 10px #0005}
+#p0 .h{padding:14px;background:color-mix(in srgb,var(--a) 9%,var(--card))!important;border-color:transparent!important;border-inline-start:5px solid var(--a)!important}
+#p0 .h.done{opacity:.65}#p0 .c{width:42px;height:42px;border-radius:14px}
+.week button{border-radius:999px;border-color:transparent;background:var(--card)}.week .on{background:var(--blue)}
+.bar{height:8px}.name{background:var(--bg)}body.pic .name{background:var(--bg)}
+.tabs{background:var(--card);border-radius:22px 22px 0 0;border-top:0;box-shadow:0 -4px 16px #0006}.tabs .on{background:color-mix(in srgb,var(--blue) 18%,transparent)}
+#fab{border-radius:20px;box-shadow:0 6px 16px #0008}#sp{background:#14161c}
 </style></head><body><main>
 <h1>العادات الإيجابية</h1>
 <div class="bar"><i id="fill"></i></div><p id="msg"></p><p class="m" id="status">بنحمّل بياناتك…</p>
@@ -125,7 +134,7 @@ r.append(body);p.append(r)})}
 function page1(){const p=$('p0'),old=p.querySelector('.scroll'),x=old?old.scrollLeft:null;p.innerHTML='<h2>'+(sel===today?'النهارده':date(sel).toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long'}))+'</h2>';const f=el('div','filters'),pick2=(all,list,val,set)=>{const e=el('select','');e.innerHTML=`<option value="">${all}</option>`+list.map(o=>`<option${o===val?' selected':''}>${o}</option>`).join('');e.onchange=()=>{set(e.value);render()};f.append(e)};
 pick2('كل اليوم',['الصبح','بعد الضهر','المساء'],part,v=>part=v);pick2('كل الأقسام',[...new Set(H.map(catOf).filter(Boolean))],cat,v=>cat=v);p.prepend(strip(),f);
 H.forEach(h=>{const on=has(sel,h[0]),w=weeks().find(w=>w.includes(sel));if(on&&!showDone||cat&&catOf(h)!==cat||part&&partOf(h)!==part||!active(h,sel))return;
-p.append(btn('h'+(catOf(h)==='عبادة'?' g':'')+(on?' done':''),`<span class="c">${on?'✓':''}</span><span><b>${h[4]?'⭐ ':''}${h[1]}</b><small>${h[5]&&w?`${count(w,h[0])} من ${h[5]} الأسبوع ده`:h[0]==='teeth1'&&h[10]==='list'?['الصبح','بالليل'].map(s=>(on||((data[sel]||{})['v:teeth1']||[]).includes(s)?'✅ ':'⬜ ')+s).join(' · '):''}</small></span><span class="s">🔥 ${streak(h)}</span>`,e=>e.target.closest('.c')?toggle(sel,h[0]):openDetail(h[0]),!ready));{const c=p.lastChild,k=h[18]||PAL[H.indexOf(h)%PAL.length];c.style.setProperty('--a',k);c.style.borderColor=k;c.style.background=`color-mix(in srgb, ${k} 18%, #000)`}p.append(extra(h))});
+p.append(btn('h'+(catOf(h)==='عبادة'?' g':'')+(on?' done':''),`<span class="c">${on?'✓':''}</span><span><b>${h[4]?'⭐ ':''}${h[1]}</b><small>${h[5]&&w?`${count(w,h[0])} من ${h[5]} الأسبوع ده`:h[0]==='teeth1'&&h[10]==='list'?['الصبح','بالليل'].map(s=>(on||((data[sel]||{})['v:teeth1']||[]).includes(s)?'✅ ':'⬜ ')+s).join(' · '):''}</small></span><span class="s">🔥 ${streak(h)}</span><span class="dots">⋯</span>`,e=>e.target.closest('.c')?toggle(sel,h[0]):e.target.closest('.dots')?menu(h[0],on):openDetail(h[0]),!ready));{const c=p.lastChild,k=h[18]||PAL[H.indexOf(h)%PAL.length];c.style.setProperty('--a',k);c.style.borderColor=k;c.style.background=`color-mix(in srgb, ${k} 18%, #000)`}p.append(extra(h))});
 const n=H.filter(h=>active(h,sel)&&has(sel,h[0])).length;if(n)p.append(btn('h',showDone?'إخفاء اللي خلص':`إظهار اللي خلص (${n})`,()=>{showDone=!showDone;render()}));if(n&&n===H.filter(h=>active(h,sel)).length&&!showDone)p.append(el('div','box','خلّصت كل عادات النهارده 👏'));
 p.append(el('h2','','رحلة ٣ شهور'));const s=el('div','scroll');
 H.forEach(h=>{const r=el('div','row');const nm=el('span','name',h[1]);nm.onclick=()=>openDetail(h[0]);r.append(nm);
@@ -226,6 +235,15 @@ const map={fajr:'الصبح',am:'الصبح',teeth1:'طول اليوم',dhuhr:'�
 D.forEach(h=>{const g=h[17]||map[h[0]]||'طول اليوم';all.filter(k=>active(h,k)&&(k!==today||has(k,h[0]))).forEach(k=>{const x=groups[g]||(groups[g]={d:0,t:0});x.t++;if(has(k,h[0]))x.d++})});
 box('🕒 وقت اليوم',Object.entries(groups).map(([g,x])=>{const v=Math.round(100*x.d/x.t);return `<div class="box">${safe(g)} <b>${v}%</b><div class="bar"><i style="width:${v}%"></i></div></div>`}).join('')||'<div class="box">لسه مفيش بيانات.</div>')}
 render()})();
+</script>
+<style>.dots{font-size:1.5rem;padding:4px 10px;color:var(--mute);line-height:1}#mn{position:fixed;inset:0;z-index:15;background:#0009;display:flex;align-items:flex-end}#mn div{width:100%;max-width:640px;margin:auto auto 0;background:var(--card);border-radius:22px 22px 0 0;padding:14px 14px calc(14px + env(safe-area-inset-bottom,0px))}#mn button{display:block;width:100%;padding:15px;margin-top:8px;text-align:start}</style>
+<script>
+function menu(id,on){const o=el('div',''),p=el('div','');o.id='mn';o.onclick=e=>{if(e.target===o)o.remove()};
+const go=(t,f)=>p.append(btn('pb',t,()=>{o.remove();f()}));
+if(on)go('↩️ تراجع',()=>toggle(sel,id));
+go('📝 سجّل ملاحظة',()=>{openDetail(id);noteFor=id;render();const t=document.querySelector('#p3 textarea');if(t){t.scrollIntoView();t.focus()}});
+go('✏️ تعديل العادة',()=>{openDetail(id);pick(id);$('edh').append($('ed'));$('edh').scrollIntoView()});
+o.append(p);document.body.append(o)}
 </script>
 <script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})</script>
 </body></html>
