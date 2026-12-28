@@ -107,7 +107,6 @@ if(h[10]==='num'&&full){const v=day['v:'+id]||0,g=h[11]||1,c=h[14]||'min',set=n=
 if(h[10]==='time')x.append(btn('pb',`⏱️ ابدأ ${h[11]||10} دقيقة`,()=>{if(tick)return;timerFor=id;$('tm').value=h[11]||10;$('t2').click();$('go').click()},!ready));
 if(h[10]==='list'&&(full||id!=='teeth1')){const items=(h[13]||'').split(/[،,]/).map(a=>a.trim()).filter(Boolean),on=day['v:'+id]||[];items.forEach(it=>x.append(btn('pb',(on.includes(it)?'✅ ':'⬜ ')+it,()=>{const n=on.includes(it)?on.filter(a=>a!==it):[...on,it];put(id,'v:'+id,n,h[15]?items.filter(a=>n.includes(a)).length>=h[15]:items.every(a=>n.includes(a)))},!ready)))}
 if(!full)return x;
-x.append(btn('pb','📝 سجّل ملاحظة',()=>{noteFor=noteFor===id?'':id;render()}));
 if(h[7]){const a=el('a','pb',`⏰ فعّل تذكير ${h[7]}`);a.href=calLink(h);a.target='_blank';a.rel='noopener';x.append(a)}
 if(noteFor===id){const t=el('textarea','in');t.rows=2;t.value=day['n:'+id]||'';x.append(t);['😀','😐','😤'].forEach(m=>x.append(btn('pb',m,()=>{t.value=m+' '+t.value.replace(/^(😀|😐|😤) ?/u,'')})));x.append(btn('pb','حفظ الملاحظة',()=>{noteFor='';put(id,'n:'+id,safe(t.value.trim()))}))}
 else if(day['n:'+id])x.append(el('p','m','📝 '+safe(day['n:'+id])));
@@ -118,7 +117,7 @@ function page4(){const p=$('p3'),h=H.find(x=>x[0]===detail);if(!h){p.innerHTML='
 const days=Object.keys(data).filter(k=>k!=='meta').sort(),done=days.filter(k=>has(k,id));
 let best=0,run=0,prev='';done.forEach(k=>{run=prev&&add(prev,1)===k?run+1:1;best=Math.max(best,run);prev=k});
 const since=range(start(),add(sel,1)),week=range(add(sel,-6),add(sel,1)).filter(k=>has(k,id)).length;
-p.innerHTML='';p.append(btn('pb','→ رجوع',()=>$('t0').click()),el('h2','',h[1]),extra(h,true),btn('pb','✏️ تعديل العادة',()=>{pick(id);$('edh').append($('ed'));$('edh').scrollIntoView()},!ready));
+p.innerHTML='';p.append(btn('pb','→ رجوع',()=>$('t0').click()),el('h2','',h[1]),extra(h,true));
 const g=el('div','stats');[['السلسلة الحالية',streak(h)],['أفضل سلسلة (أيام)',best],['إجمالي المرات',done.length],['آخر ٧ أيام',week],['نسبة الإنجاز',pct(since,id)+'%']].forEach(a=>g.append(el('div','box',`<b>${a[1]}</b><br><span class="m">${a[0]}</span>`)));p.append(g);
 const now=date(sel),f=new Date(now.getFullYear(),now.getMonth()+dm,1,12),head=el('div','box'),c=el('div','cal');
 head.append(btn('pb','السابق',()=>{dm--;page4()}),el('b','',' '+f.toLocaleDateString('ar-EG',{month:'long',year:'numeric'})+' '),btn('pb','التالي',()=>{dm++;page4()}));
