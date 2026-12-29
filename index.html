@@ -235,9 +235,9 @@ D.forEach(h=>{const g=h[17]||map[h[0]]||'طول اليوم';all.filter(k=>active
 box('🕒 وقت اليوم',Object.entries(groups).map(([g,x])=>{const v=Math.round(100*x.d/x.t);return `<div class="box">${safe(g)} <b>${v}%</b><div class="bar"><i style="width:${v}%"></i></div></div>`}).join('')||'<div class="box">لسه مفيش بيانات.</div>')}
 render()})();
 </script>
-<style>.dots{font-size:1.5rem;padding:4px 10px;color:var(--mute);line-height:1}#mn{position:fixed;inset:0;z-index:15;background:#0009;display:flex;align-items:flex-end}#mn div{width:100%;max-width:640px;margin:auto auto 0;background:var(--card);border-radius:22px 22px 0 0;padding:14px 14px calc(14px + env(safe-area-inset-bottom,0px))}#mn button{display:block;width:100%;padding:15px;margin-top:8px;text-align:start}</style>
+<style>.dots{font-size:1.5rem;padding:4px 10px;color:var(--mute);line-height:1}#sheet{position:fixed;inset:0;z-index:15;background:#0009;display:flex;align-items:flex-end}#sheet div{width:100%;max-width:640px;margin:auto auto 0;background:var(--card);border-radius:22px 22px 0 0;padding:14px 14px calc(14px + env(safe-area-inset-bottom,0px))}#sheet button{display:block;width:100%;padding:15px;margin-top:8px;text-align:start}</style>
 <script>
-function menu(id,on){const o=el('div',''),p=el('div','');o.id='mn';o.onclick=e=>{if(e.target===o)o.remove()};
+function menu(id,on){const o=el('div',''),p=el('div','');o.id='sheet';o.onclick=e=>{if(e.target===o)o.remove()};
 const go=(t,f)=>p.append(btn('pb',t,()=>{o.remove();f()}));
 if(on)go('↩️ تراجع',()=>toggle(sel,id));
 go('📝 سجّل ملاحظة',()=>{openDetail(id);noteFor=id;render();const t=document.querySelector('#p3 textarea');if(t){t.scrollIntoView();t.focus()}});
